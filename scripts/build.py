@@ -30,7 +30,7 @@ def bibtex(paper):
         if paper.get(key):
             fields[key] = paper[key]
     if paper.get("arxiv"):
-        fields.update(eprint=paper["arxiv"], archivePrefix="arXiv", primaryClass="math.NA")
+        fields.update(eprint=paper["arxiv"], archivePrefix="arXiv", primaryClass=paper.get("primary_class", "math.NA"))
     def tex_value(key, value):
         if key in {"title", "author", "journal", "booktitle", "series", "publisher"}:
             return re.sub(r"([&%#$_])", r"\\\1", value)

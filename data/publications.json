@@ -1,5 +1,23 @@
 [
   {
+    "id": "bioli2026irreducible",
+    "selected": true,
+    "type": "preprint",
+    "title": "Irreducible shallow tanh neural networks are a manifold",
+    "authors": [
+      "Ivan Bioli",
+      "Isabella Carla Gonnella",
+      "Carlo Marcati",
+      "Federico Pichi"
+    ],
+    "year": 2026,
+    "date": "2026-11-23",
+    "venue": "arXiv:2611.30553",
+    "arxiv": "2611.30553",
+    "primary_class": "cs.LG",
+    "doi": "10.48550/arXiv.2611.30553"
+  },
+  {
     "id": "gonnella2026wasserstein",
     "selected": true,
     "type": "preprint",
