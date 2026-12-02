@@ -1,19 +1,19 @@
 % Editable conversion of Gonnella_CV_05032026.docx.
-% Compile with XeLaTeX (also on Overleaf); no external assets are required.
+% Compile with pdfLaTeX (also on Overleaf); no external images are required.
+% Shared header: application-style.sty and personal-info.tex.
 % The text is retained from the Word document, including its spelling.
 % Measurements are in bp (1/72 inch); 8.5 bp body and section headings.
-% Trebuchet MS is used when installed; Cabin is the portable fallback.
+% Charter matches the cover letter; the original blue palette is preserved.
 \RequirePackage{fix-cm}
 \documentclass[a4paper]{article}
-\usepackage{fontspec}
-\IfFontExistsTF{Trebuchet MS}{\setmainfont{Trebuchet MS}}{\setmainfont{Cabin}}
+\usepackage[utf8]{inputenc}
+\usepackage{application-style}
+\input{personal-info}
 \usepackage[a4paper,left=29.55bp,right=28.3bp,top=18bp,bottom=14bp]{geometry}
 \usepackage{xcolor,array,longtable,tikz}
 \usepackage[unicode,hidelinks]{hyperref}
 \hypersetup{pdftitle={Isabella Carla Gonnella -- Curriculum Vitae},pdfauthor={Isabella Carla Gonnella}}
 \urlstyle{same}
-\definecolor{cvblue}{HTML}{2F3478}
-\definecolor{cvpale}{HTML}{F0F5FA}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
@@ -27,15 +27,16 @@
 \newlength{\detailwidth}\setlength{\detailwidth}{\dimexpr\textwidth-\cvlabelwidth-\colgap\relax}
 \newlength{\narrowwidth}\setlength{\narrowwidth}{\detailwidth}
 % Shared spacing between list entries, matching the presentations.
-\newlength{\cvitemsep}\setlength{\cvitemsep}{4.5bp}
+\newlength{\cvitemsep}\setlength{\cvitemsep}{3bp}
 \newcommand{\cvrowend}{\\\noalign{\vskip\cvitemsep}}
 % Non-bold body text is italic; bold text and section labels stay upright.
 \newcommand{\cvbold}[1]{\textbf{\upshape #1}}
 \newcommand{\cvlabel}[1]{\leavevmode{\color{cvblue}\upshape\bfseries\fontsize{8.5bp}{10.2bp}\selectfont\strut #1}}
 \newcommand{\cvnarrow}[1]{\begin{minipage}[t]{\narrowwidth}\raggedright\strut #1\end{minipage}}
-\newcommand{\cvdivider}{\noalign{\vskip 6bp}%
+% Slightly tighter section gaps keep the Charter version on two pages.
+\newcommand{\cvdivider}{\noalign{\vskip 3bp}%
  {\color{cvblue!20}\rule{\cvlabelwidth}{0.6bp}} &
- {\color{cvblue!20}\rule{\narrowwidth}{0.6bp}}\\*[4bp]}
+ {\color{cvblue!20}\rule{\narrowwidth}{0.6bp}}\\*[2bp]}
 \newcommand{\cvheading}[1]{\cvlabel{#1} & \\*[5bp]}
 % Location and dates at left; position, institution and description at right.
 \newcommand{\cventry}[5]{\cvbold{#1}\par\vspace{2.55bp}\textit{#2} &
@@ -47,25 +48,15 @@
  #2\cvrowend}
 \begin{document}
 \fontsize{8.5bp}{10.2bp}\selectfont
-\begin{tikzpicture}[remember picture,overlay]
- \fill[cvpale] (current page.north west) rectangle ([yshift=-78.05bp]current page.north east);
- \node[anchor=north west,inner sep=0pt,text=cvblue] at ([xshift=29.55bp,yshift=-19.32bp]current page.north west)
- {\fontsize{23.5bp}{28bp}\selectfont\bfseries Isabella Carla Gonnella};
- \node[anchor=north west,inner sep=0pt,text=cvblue] at ([xshift=29.55bp,yshift=-52bp]current page.north west)
- {\bfseries PhD student, ORCID: \href{https://orcid.org/0000-0002-3577-5688}{0000-0002-3577-5688}};
-\end{tikzpicture}
-\vspace*{64bp}
+\applicationheader
+\vspace*{90bp}
 \itshape
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{\cvlabelwidth}@{\hspace{\colgap}}>{\raggedright\arraybackslash}p{\detailwidth}@{}}
 
 
-\cvitem{CONTACT INFORMATION}{\cvnarrow{Email: igonnell@sissa.it\par\vspace{3bp}Address: SISSA, Via Bonomea 265, 34136, Trieste, Italy\par\vspace{3bp}Date of birth: Dec 24, 1999\par\vspace{3bp}Nationality: Italian}}
-
-\cvdivider
-
 \cvheading{EXPERIENCE}
 
-\cventry{Wien, Austria}{Mar 2026 - Present}{Visiting Ph.D student}{University of Wien}{Visiting Ph.D student at the Department of Mathematics, University of Vienna, in the \textit{Computational PDEs }group led by Prof. Olga Mula.}
+\cventry{Wien, Austria}{Mar 2026 - Jul 2026}{Visiting Ph.D student}{University of Wien}{Visiting Ph.D student at the Department of Mathematics, University of Vienna, in the \textit{Computational PDEs }group led by Prof. Olga Mula.}
 
 \cventry{Trieste, Italy}{Oct 2025 - Present}{President of SISSA SIAM students chapter}{SISSA SIAM student chapter}{}
 
@@ -85,13 +76,7 @@
 
 \cvdivider
 
-\cvlabel{LANGUAGES} & \cvlabel{SKILLS}\\*[7bp]
-
-\cvbold{English}\par\vspace{2.5bp}Advanced. TOEFL iBT\par\vspace{\cvitemsep}\cvbold{Italian}\par\vspace{2.5bp}Native & \cvnarrow{\begin{tabular}[t]{@{}p{0.5\detailwidth}@{}l@{}}\cvbold{C++} & \cvbold{Python}\cvrowend\cvbold{Fenics} & \cvbold{Tensorflow}\cvrowend\cvbold{Latex} & \cvbold{Linux}\cvrowend\cvbold{Pytorch} & \cvbold{Deal.II}\end{tabular}}\\
-
-\cvdivider
-
-\cvitem{HONORS \& AWARDS}{\cvbold{OWLG grant }- (august 2025)\par\vspace{5.55bp}Financial support for doctoral researchers for participation in Oberwolfach Workshop \textit{"Computation and Learning in High Dimensions"}. This program has been approved by the Leibniz-Gemeinschaft within the \textit{"Pakt für Forschung und Innovation"}.}
+\cvitem{GRANTS, SCHOLARSHIPS \& AWARDS}{\cvbold{OWLG grant }- (august 2025)\par\vspace{5.55bp}Financial support for doctoral researchers for participation in Oberwolfach Workshop \textit{"Computation and Learning in High Dimensions"}. This program has been approved by the Leibniz-Gemeinschaft within the \textit{"Pakt für Forschung und Innovation"}.}
 
 \cvitem{}{\cvbold{GSSI financial support }- (may 2025)\par\vspace{5.55bp}Financial support for the partecipation to the GSSI workshop \textit{"Hidden structures in dynamical systems optimization and machine learning"}, as part of the intensive trimester in \textit{"Particles, Fluids and Patterns: Analytical and Computational Challenges"}}
 
@@ -105,7 +90,9 @@
 
 \cvdivider
 
-\cvpublication{PUBLICATIONS}{Gonnella, I. C., Mula, O., Pichi, F., \& Rozza, G. (2026). \cvbold{A Dynamical Approximation Scheme on the Stiefel Manifold for Wasserstein Gradient Flows.} \textit{arXiv preprint arXiv:2607.17235.} DOI: 10.48550/arXiv.2607.17235.}
+\cvpublication{PUBLICATIONS}{Bioli, I., Gonnella, I. C., Marcati, C., \& Pichi, F. (2026). \cvbold{Irreducible shallow tanh neural networks are a manifold.} \textit{arXiv preprint arXiv:2611.30553.} DOI: \href{https://doi.org/10.48550/arXiv.2611.30553}{10.48550/arXiv.2611.30553}.}
+
+\cvpublication{}{Gonnella, I. C., Mula, O., Pichi, F., \& Rozza, G. (2026). \cvbold{A Dynamical Approximation Scheme on the Stiefel Manifold for Wasserstein Gradient Flows.} \textit{arXiv preprint arXiv:2607.17235.} DOI: 10.48550/arXiv.2607.17235.}
 
 \cvpublication{}{Gonnella, I. C., Khamlich, M., Pichi, F., \& Rozza, G. (2026). \cvbold{A Stochastic Perturbation Approach to Nonlinear Bifurcating Problems.} \textit{Journal of Scientific Computing, 108(1), 20.} DOI: 10.1007/s10915-026-03338-0.}
 
@@ -117,11 +104,9 @@
 
 \cvdivider
 
-\cvpublication{THESIS CO-\newline SUPERVISION}{Giacomo Venier (2025). \cvbold{A Stochastic Investigation of Bifurcating Phenomena via Polynomial Chaos Expansion.} \textit{M.Sc. in Mathematics, University of Trieste, jointly supervised with Dr. Federico Pichi and Prof. Gianluigi Rozza.}}
+\cvitem{SCIENTIFIC PRESENTATIONS}{\cvbold{Mathematics of Machine Learning and Data Science Seminar} \textit{(7 December 2026, University of Vienna) -- seminar }"\textit{Dynamical Reduced Order Approximation of Wasserstein Gradient Flows}".}
 
-\cvdivider
-
-\cvitem{PRESENTATIONS}{\cvbold{Dynamics Cafè }\textit{(November 2026, online seminar group) – invited talk }"\textit{Dynamical Reduced Order Approximation of Wasserstein Gradient Flows}".}
+\cvitem{}{\cvbold{Dynamics Cafè }\textit{(November 2026, online seminar group) – invited talk }"\textit{Dynamical Reduced Order Approximation of Wasserstein Gradient Flows}".}
 
 \cvitem{}{\cvbold{MORe }\textit{(November 2026, Milano)}\cvbold{\textit{ }}\cvbold{- }\textit{invited talk}\cvbold{ }"\textit{Dynamical Reduced Order Approximation of Wasserstein Gradient Flows}".}
 
@@ -149,11 +134,19 @@
 
 \cvdivider
 
-\cvitem{EVENTS ORGANIZATION}{\cvbold{SISSA women in mathematics }(april 2025 and may 2026)\par\vspace{6.65bp}An interactive discussion panel about the gender gap in academia, networking opportunities, and talks by 3 SISSA alumnae.}
+\cvpublication{THESIS CO-\newline SUPERVISION}{Giacomo Venier (2025). \cvbold{A Stochastic Investigation of Bifurcating Phenomena via Polynomial Chaos Expansion.} \textit{M.Sc. in Mathematics, University of Trieste, jointly supervised with Dr. Federico Pichi and Prof. Gianluigi Rozza.}}
 
 \cvdivider
 
-\cvitem{LINKS}{\cvbold{GitHub:} \url{https://github.com/ICGonnella}\par\vspace{\cvitemsep}\cvbold{Linkedin:} \url{https://www.linkedin.com/in/isabella-carla-gonnella-225a92213}\par\vspace{\cvitemsep}\cvbold{Google Scholar:} \url{https://scholar.google.com/citations?user=Lejdc3QAAAAJ&hl=it&oi=ao}}
+\cvitem{EVENTS ORGANIZATION}{\cvbold{Minisymposium, GIMC }(3--5 June 2026, Pisa)\par\vspace{6.65bp}Co-organizer of minisymposium MS07, \textit{Recent Advances in Data-Driven Surrogate Modeling}, with Anna Ivagnes, Dario Coscia, and Federico Pichi.}
+
+\cvitem{}{\cvbold{SISSA women in mathematics }(SISSA)\par\vspace{6.65bp}(April 2025) -- Co-organizer with Anna Ivagnes.\par\vspace{2.5bp}(May 2026) -- Co-organizer with Chiara Trifone, Cecilia PietroPaoli, and Maria Teresa Rotolo.\par\vspace{2.5bp}An interactive discussion panel about the gender gap in academia, networking opportunities, and talks by 3 SISSA alumnae.}
+
+\cvdivider
+
+\cvlabel{LANGUAGES} & \cvlabel{PROGRAMMING \& SOFTWARE}\\*[7bp]
+
+\cvbold{English}\par\vspace{2.5bp}Advanced. TOEFL iBT\par\vspace{\cvitemsep}\cvbold{Italian}\par\vspace{2.5bp}Native & \cvnarrow{\begin{tabular}[t]{@{}p{0.5\detailwidth}@{}l@{}}\cvbold{C++} & \cvbold{Python}\cvrowend\cvbold{Fenics} & \cvbold{Tensorflow}\cvrowend\cvbold{Latex} & \cvbold{Linux}\cvrowend\cvbold{Pytorch} & \cvbold{Deal.II}\end{tabular}}\\
 
 \end{longtable}
 
